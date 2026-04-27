@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacienda Jaquez | Luxury Villa Experience</title>
+    <meta name="description" content="Descubre la exclusividad y el confort en Hacienda Jaquez. Tu escape perfecto con piscina privada, lujo y tranquilidad.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></span>
+                <span class="logo-text">HACIENDA <span class="accent-text">JAQUEZ</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#amenidades">Amenidades</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li class="nav-cta"><a href="https://wa.me/8092680809" class="btn btn-primary">RESERVAR AHORA</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Video -->
+    <header class="hero" id="inicio">
+        <div class="video-container">
+            <video autoplay muted loop playsinline id="hero-video">
+                <source src="img/Video.mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-subtitle" id="hero-subtitle">EXPERIENCIA EXCLUSIVA</span>
+            <h1 class="hero-title">Un santuario de <br><span class="gradient-text">paz y elegancia.</span></h1>
+            <p class="hero-desc">Desconecta del mundo en Hacienda Jaquez. Lujo, privacidad y momentos inolvidables en un entorno diseñado para el descanso supremo.</p>
+            <div class="hero-actions">
+                <a href="#galeria" class="btn btn-outline">EXPLORAR VILLA</a>
+                <a href="https://wa.me/8092680809" target="_blank" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> CONTACTAR</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>Desliza para ver más</span>
+        </div>
+    </header>
+
+    <!-- Section: About / Intro -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-info">
+                    <h2 class="section-title">Bienvenidos a <br><span class="accent-text">Hacienda Jaquez</span></h2>
+                    <p class="text-large">Ubicada en un entorno privilegiado, nuestra villa ofrece la mezcla perfecta entre naturaleza y modernidad.</p>
+                    <p>Cada rincón ha sido pensado para brindar una experiencia sensorial única. Desde nuestra piscina de borde infinito hasta los espacios interiores de diseño minimalista y lujoso.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Privacidad</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">24/7</span>
+                            <span class="stat-label">Seguridad</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">5★</span>
+                            <span class="stat-label">Calidad</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-wrapper glass-effect">
+                        <img src="img/1.jpeg" alt="Hacienda Jaquez Exterior" id="main-about-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Gallery -->
+    <section class="gallery-section" id="galeria">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-center">Nuestra <span class="accent-text">Galería</span></h2>
+                <p class="section-subtitle text-center">Explora cada detalle de tu próximo destino.</p>
+            </div>
+            <div class="gallery-grid" id="gallery-container">
+                <!-- Se llenará dinámicamente con JS o manualmente -->
+                <div class="gallery-item h-2"><img src="img/2.jpeg" alt="Villa View"></div>
+                <div class="gallery-item"><img src="img/3.jpeg" alt="Villa Interior"></div>
+                <div class="gallery-item"><img src="img/4.jpeg" alt="Pool Area"></div>
+                <div class="gallery-item w-2"><img src="img/5.jpeg" alt="Night View"></div>
+                <div class="gallery-item"><img src="img/6.jpeg" alt="Room View"></div>
+                <div class="gallery-item"><img src="img/7.jpeg" alt="Lounge Area"></div>
+                <div class="gallery-item h-2"><img src="img/8.jpeg" alt="Garden View"></div>
+                <div class="gallery-item"><img src="img/9.jpeg" alt="Detail View"></div>
+                <div class="gallery-item"><img src="img/10.jpeg" alt="Bathroom View"></div>
+                <div class="gallery-item w-2"><img src="img/11.jpeg" alt="Entrance View"></div>
+                <div class="gallery-item"><img src="img/12.jpeg" alt="Dining View"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Amenities -->
+    <section class="amenities-section" id="amenidades">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title text-center">Amenidades de <span class="accent-text">Clase Mundial</span></h2>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-card glass">
+                    <i class="fa-solid fa-swimming-pool"></i>
+                    <h3>Piscina Privada</h3>
+                    <p>Disfruta de refrescantes momentos en nuestra piscina con mantenimiento diario.</p>
+                </div>
+                <div class="amenity-card glass">
+                    <i class="fa-solid fa-wifi"></i>
+                    <h3>WiFi de Alta Velocidad</h3>
+                    <p>Mantente conectado en todo momento con nuestra red de fibra óptica.</p>
+                </div>
+                <div class="amenity-card glass">
+                    <i class="fa-solid fa-fire-burner"></i>
+                    <h3>Área de BBQ</h3>
+                    <p>Equipamiento completo para tus parrilladas y momentos familiares.</p>
+                </div>
+                <div class="amenity-card glass">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Seguridad 24/7</h3>
+                    <p>Circuito cerrado y vigilancia para tu total tranquilidad.</p>
+                </div>
+                <div class="amenity-card glass">
+                    <i class="fa-solid fa-car"></i>
+                    <h3>Parqueo Privado</h3>
+                    <p>Amplio espacio para varios vehículos dentro de la propiedad.</p>
+                </div>
+                <div class="amenity-card glass">
+                    <i class="fa-solid fa-snowflake"></i>
+                    <h3>Aire Acondicionado</h3>
+                    <p>Climatización en todas las habitaciones y áreas sociales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Location & Contact -->
+    <section class="contact-section" id="ubicacion">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="map-wrapper glass">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3784.450371360058!2d-70.06828308105469!3d18.588008880615234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sdo!4v1714240000000!5m2!1ses!2sdo" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="contact-info">
+                    <h2 class="section-title">Contáctanos</h2>
+                    <p>Estamos listos para ayudarte a planificar tu estadía ideal.</p>
+                    <div class="contact-methods">
+                        <div class="method-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p>809-268-0809</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <i class="fa-brands fa-instagram"></i>
+                            <div>
+                                <h4>Instagram</h4>
+                                <a href="https://www.instagram.com/hacienda_jaquez?igsh=MTR2ajJoc2c5aGpzMA%3D%3D&utm_source=qr" target="_blank">@hacienda_jaquez</a>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h4>Ubicación</h4>
+                                <a href="https://www.google.com/maps?q=18.588008880615234,-70.06828308105469&z=17&hl=es" target="_blank">Ver en Google Maps</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/8092680809" target="_blank" class="btn btn-primary btn-large w-100 mt-20">
+                        <i class="fa-brands fa-whatsapp"></i> HABLAR POR WHATSAPP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></span>
+                        <span class="logo-text">HACIENDA <span class="accent-text">JAQUEZ</span></span>
+                    </a>
+                    <p>Tu refugio de lujo en el corazón de la tranquilidad. Calidad y confort garantizados.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#amenidades">Amenidades</a></li>
+                        <li><a href="#ubicacion">Ubicación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Síguenos</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/hacienda_jaquez?igsh=MTR2ajJoc2c5aGpzMA%3D%3D&utm_source=qr" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/8092680809" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Hacienda Jaquez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/8092680809" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
