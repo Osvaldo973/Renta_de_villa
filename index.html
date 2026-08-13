@@ -25,6 +25,7 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#" id="btn-quienes-somos">Quiénes Somos</a></li>
                 <li><a href="#galeria">Galería</a></li>
                 <li><a href="#amenidades">Amenidades</a></li>
                 <li><a href="#ubicacion">Ubicación</a></li>
@@ -49,9 +50,30 @@
             <span class="hero-subtitle" id="hero-subtitle">EXPERIENCIA EXCLUSIVA</span>
             <h1 class="hero-title">Un santuario de <br><span class="gradient-text">paz y elegancia.</span></h1>
             <p class="hero-desc">Desconecta del mundo en Hacienda Jaquez. Lujo, privacidad y momentos inolvidables en un entorno diseñado para el descanso supremo.</p>
-            <div class="hero-actions">
-                <a href="#galeria" class="btn btn-outline">EXPLORAR VILLA</a>
-                <a href="https://wa.me/8092680809" target="_blank" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> CONTACTAR</a>
+            <div class="search-bar glass-effect">
+                <div class="search-field">
+                    <label for="checkin-date">Llegada</label>
+                    <input type="date" id="checkin-date" name="checkin">
+                </div>
+                <div class="search-separator"></div>
+                <div class="search-field">
+                    <label for="checkout-date">Salida</label>
+                    <input type="date" id="checkout-date" name="checkout">
+                </div>
+                <div class="search-separator"></div>
+                <div class="search-field">
+                    <label for="guests-count">Huéspedes</label>
+                    <select id="guests-count" name="guests">
+                        <option value="2">2 personas</option>
+                        <option value="4">4 personas</option>
+                        <option value="6">6 personas</option>
+                        <option value="8">8 personas</option>
+                        <option value="10+">10+ personas</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary search-btn" id="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Buscar
+                </button>
             </div>
         </div>
         <div class="scroll-indicator">
@@ -93,25 +115,43 @@
     </section>
 
     <!-- Section: Gallery -->
-    <section class="gallery-section" id="galeria">
+    <section class="gallery-section section-padding" id="galeria">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title text-center">Nuestra <span class="accent-text">Galería</span></h2>
-                <p class="section-subtitle text-center">Explora cada detalle de tu próximo destino.</p>
+            <div class="section-title reveal">
+                <span class="section-label">Espacios de Lujo & Confort</span>
+                <h2>Nuestra Galería</h2>
+                <p>Explora cada detalle y rincón de tu próximo destino en Hacienda Jaquez</p>
             </div>
+
+            <!-- Filtros por Categoría -->
+            <div class="gallery-filters reveal">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fa-solid fa-border-all"></i> Todos
+                </button>
+                <button class="filter-btn" data-filter="piscina">
+                    <i class="fa-solid fa-water-ladder"></i> Piscina & Exterior
+                </button>
+                <button class="filter-btn" data-filter="interiores">
+                    <i class="fa-solid fa-couch"></i> Salones e Interiores
+                </button>
+                <button class="filter-btn" data-filter="habitaciones">
+                    <i class="fa-solid fa-bed"></i> Habitaciones
+                </button>
+                <button class="filter-btn" data-filter="sociales">
+                    <i class="fa-solid fa-champagne-glasses"></i> Áreas Sociales
+                </button>
+            </div>
+
+            <!-- Grid de Tarjetas de Galería -->
             <div class="gallery-grid" id="gallery-container">
-                <!-- Se llenará dinámicamente con JS o manualmente -->
-                <div class="gallery-item h-2"><img src="img/2.jpeg" alt="Villa View"></div>
-                <div class="gallery-item"><img src="img/3.jpeg" alt="Villa Interior"></div>
-                <div class="gallery-item"><img src="img/4.jpeg" alt="Pool Area"></div>
-                <div class="gallery-item w-2"><img src="img/5.jpeg" alt="Night View"></div>
-                <div class="gallery-item"><img src="img/6.jpeg" alt="Room View"></div>
-                <div class="gallery-item"><img src="img/7.jpeg" alt="Lounge Area"></div>
-                <div class="gallery-item h-2"><img src="img/8.jpeg" alt="Garden View"></div>
-                <div class="gallery-item"><img src="img/9.jpeg" alt="Detail View"></div>
-                <div class="gallery-item"><img src="img/10.jpeg" alt="Bathroom View"></div>
-                <div class="gallery-item w-2"><img src="img/11.jpeg" alt="Entrance View"></div>
-                <div class="gallery-item"><img src="img/12.jpeg" alt="Dining View"></div>
+                <p class="text-center w-100" id="gallery-loading">Cargando galería...</p>
+            </div>
+
+            <!-- Botón Ver Toda la Galería -->
+            <div class="gallery-cta text-center reveal" style="margin-top: 45px;">
+                <button type="button" class="btn btn-primary btn-large" id="btn-full-gallery">
+                    <i class="fa-solid fa-images"></i> EXPLORAR GALERÍA COMPLETA
+                </button>
             </div>
         </div>
     </section>
@@ -235,7 +275,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Hacienda Jaquez. Todos los derechos reservados.</p>
+                <p>&copy; 2026 Hacienda Jaquez. Todos los derechos reservados. <span style="margin: 0 10px;">|</span> <a href="admin.html" style="color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.8rem;"><i class="fa-solid fa-lock"></i> Acceso Administrador</a></p>
             </div>
         </div>
     </footer>
@@ -244,6 +284,22 @@
     <a href="https://wa.me/8092680809" class="whatsapp-float" target="_blank">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+    <!-- Modal Quiénes Somos -->
+    <div id="quienes-somos-modal" class="modal-overlay">
+        <div class="modal-content glass-effect">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <h2>Quiénes <span class="accent-text">Somos</span></h2>
+            </div>
+            <div class="modal-body">
+                <p class="text-large">Bienvenido a Hacienda Jaquez, tu refugio de paz y elegancia.</p>
+                <p>Nuestra misión es ofrecerte una experiencia inolvidable. Somos una familia apasionada por la hospitalidad que decidió compartir nuestro rincón favorito de tranquilidad con el mundo.</p>
+                <p>Ubicada estratégicamente en Santo Domingo, nuestra villa combina elementos arquitectónicos modernos con la belleza de la naturaleza tropical. Creemos que cada vacación debe ser un retiro para rejuvenecer el cuerpo y el alma.</p>
+                <p>Nos dedicamos a cuidar cada detalle, desde la limpieza impecable hasta el mantenimiento de nuestra piscina infinita y jardines. Tu comodidad y privacidad son nuestra prioridad absoluta.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="js/script.js"></script>

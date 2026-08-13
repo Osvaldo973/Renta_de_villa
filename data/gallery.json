@@ -1,0 +1,19 @@
+[
+  { "id": 1, "filename": "1.jpeg", "visible": true, "order": 1, "alt": "Hacienda Jaquez Exterior" },
+  { "id": 2, "filename": "2.jpeg", "visible": true, "order": 2, "alt": "Villa View" },
+  { "id": 3, "filename": "3.jpeg", "visible": true, "order": 3, "alt": "Villa Interior" },
+  { "id": 4, "filename": "4.jpeg", "visible": true, "order": 4, "alt": "Pool Area" },
+  { "id": 5, "filename": "5.jpeg", "visible": true, "order": 5, "alt": "Night View" },
+  { "id": 6, "filename": "6.jpeg", "visible": true, "order": 6, "alt": "Room View" },
+  { "id": 7, "filename": "7.jpeg", "visible": true, "order": 7, "alt": "Lounge Area" },
+  { "id": 8, "filename": "8.jpeg", "visible": true, "order": 8, "alt": "Garden View" },
+  { "id": 9, "filename": "9.jpeg", "visible": true, "order": 9, "alt": "Detail View" },
+  { "id": 10, "filename": "10.jpeg", "visible": true, "order": 10, "alt": "Bathroom View" },
+  { "id": 11, "filename": "11.jpeg", "visible": true, "order": 11, "alt": "Entrance View" },
+  { "id": 12, "filename": "12.jpeg", "visible": true, "order": 12, "alt": "Dining View" },
+  { "id": 13, "filename": "13.jpeg", "visible": true, "order": 13, "alt": "Additional View 1" },
+  { "id": 14, "filename": "14.jpeg", "visible": true, "order": 14, "alt": "Additional View 2" },
+  { "id": 15, "filename": "15.jpeg", "visible": true, "order": 15, "alt": "Additional View 3" },
+  { "id": 16, "filename": "16.jpeg", "visible": true, "order": 16, "alt": "Additional View 4" },
+  { "id": 17, "filename": "17.jpeg", "visible": true, "order": 17, "alt": "Additional View 5" }
+]
