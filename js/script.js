@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         7:  { category: 'habitaciones', badge: 'Suite Guest', title: 'Dormitorio Secundario', icon: 'fa-solid fa-bed', desc: 'Confortable habitación doble climatizada con decoración elegante.' },
         8:  { category: 'piscina', badge: 'Jardín Tropical', title: 'Jardines & Naturaleza', icon: 'fa-solid fa-tree', desc: 'Amplias áreas verdes con palmeras tropicales y privacidad absoluta.' },
         9:  { category: 'sociales', badge: 'Terraza VIP', title: 'Lounge de Exterior', icon: 'fa-solid fa-glass-water', desc: 'Espacio de descanso con muebles de exterior y vista panorámica.' },
-        10: { category: 'interiores', badge: 'Comedor', title: 'Comedor Elegante', Icon: 'fa-solid fa-utensils', desc: 'Mesa de comedor espaciosa con iluminación sofisticada.' },
+        10: { category: 'interiores', badge: 'Comedor', title: 'Comedor Elegante', icon: 'fa-solid fa-utensils', desc: 'Mesa de comedor espaciosa con iluminación sofisticada.' },
         11: { category: 'habitaciones', badge: 'Habitación Familiar', title: 'Dormitorio Confort', icon: 'fa-solid fa-bed', desc: 'Habitación acogedora diseñada para el máximo descanso de tus invitados.' },
         12: { category: 'sociales', badge: 'Área de Juegos', title: 'Zona de Entretenimiento', icon: 'fa-solid fa-gamepad', desc: 'Espacios pensados para la diversión en familia durante tu estadía.' },
         13: { category: 'piscina', badge: 'Vista Panorámica', title: 'Deck Asoleadero', icon: 'fa-solid fa-sun', desc: 'Estructura de madera tratada rodeando la piscina para tomar el sol.' },
@@ -87,37 +87,41 @@ document.addEventListener('DOMContentLoaded', () => {
     async function fetchGalleryData() {
         let images = [];
         try {
-            const res = await fetch('/api/images');
-            if (res.ok) {
+            // Intentar primero backend de Node /api/images si está corriendo
+            let res = await fetch('/api/images').catch(() => null);
+            // Si no responde (por estar alojado en GitHub Pages estático), cargar data/gallery.json relativo
+            if (!res || !res.ok) {
+                res = await fetch('data/gallery.json').catch(() => null);
+            }
+            if (res && res.ok) {
                 images = await res.json();
             } else {
-                throw new Error('API Error');
+                throw new Error('API o JSON no accesible');
             }
         } catch (error) {
             const localData = localStorage.getItem('gallery_data');
             if (localData) {
-                images = JSON.parse(localData);
-            } else {
-                images = [];
-                for (let i = 1; i <= 17; i++) {
-                    const meta = imageMetadata[i] || { category: 'piscina', badge: 'Espacio', title: `Espacio ${i}`, icon: 'fa-solid fa-camera', desc: 'Hermoso rincón de la villa.' };
-                    images.push({
-                        id: i,
-                        filename: `${i}.jpeg`,
-                        visible: true,
-                        order: i,
-                        category: meta.category,
-                        badge: meta.badge,
-                        title: meta.title,
-                        icon: meta.icon,
-                        desc: meta.desc
-                    });
-                }
+                try { images = JSON.parse(localData); } catch(e) { images = []; }
             }
         }
 
-        allImages = images.filter(img => img.visible).sort((a,b) => a.order - b.order).map(img => {
-            const meta = imageMetadata[img.id] || { category: 'piscina', badge: 'Espacio', title: img.alt || `Espacio ${img.id}`, icon: 'fa-solid fa-camera', desc: 'Rincón exclusivo de la villa.' };
+        // Si no hay datos, generar array por defecto de 1 a 17
+        if (!Array.isArray(images) || images.length === 0) {
+            images = [];
+            for (let i = 1; i <= 17; i++) {
+                images.push({ id: i, filename: `${i}.jpeg`, visible: true, order: i });
+            }
+        }
+
+        // Enriquecer con metadatos completos
+        allImages = images.filter(img => img.visible !== false).sort((a,b) => (a.order || a.id) - (b.order || b.id)).map(img => {
+            const meta = imageMetadata[img.id] || { 
+                category: 'piscina', 
+                badge: 'Espacio', 
+                title: img.alt || `Espacio ${img.id}`, 
+                icon: 'fa-solid fa-camera', 
+                desc: 'Rincón exclusivo de Hacienda Jaquez.' 
+            };
             return {
                 ...img,
                 category: img.category || meta.category,
